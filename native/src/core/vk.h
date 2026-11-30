@@ -15,7 +15,6 @@
     X(vkGetPhysicalDeviceMemoryProperties) \
     X(vkGetPhysicalDeviceQueueFamilyProperties) \
     X(vkGetPhysicalDeviceFormatProperties) \
-    X(vkGetPhysicalDeviceImageFormatProperties) \
     X(vkEnumerateDeviceExtensionProperties) \
     X(vkCreateDevice) \
     X(vkGetDeviceProcAddr) \
@@ -90,18 +89,10 @@
     X(vkCmdSetLineWidth) \
     X(vkCmdSetDepthBias) \
     X(vkCmdBindDescriptorSets) \
-    X(vkCmdPushConstants) \
-    X(vkCreateComputePipelines) \
-    X(vkCmdDispatch) \
-    X(vkCmdDispatchIndirect) \
-    X(vkCreateBufferView) \
-    X(vkDestroyBufferView) \
-    X(vkCmdFillBuffer) \
     X(vkCmdBindIndexBuffer) \
     X(vkCmdBindVertexBuffers) \
     X(vkCmdDraw) \
     X(vkCmdDrawIndexed) \
-    X(vkCmdDrawIndirect) \
     X(vkCmdDrawIndexedIndirect) \
     X(vkCmdCopyBuffer) \
     X(vkCmdCopyImage) \
@@ -109,8 +100,6 @@
     X(vkCmdCopyBufferToImage) \
     X(vkCmdCopyImageToBuffer) \
     X(vkCmdClearAttachments) \
-    X(vkCmdClearColorImage) \
-    X(vkCmdClearDepthStencilImage) \
     X(vkCmdPipelineBarrier) \
     X(vkCreateQueryPool) \
     X(vkDestroyQueryPool) \
@@ -126,11 +115,7 @@
     X(vkQueuePresentKHR)
 
 #define AT_VK_OPTIONAL_DEVICE_FUNCTIONS(X) \
-    X(vkCmdPushDescriptorSetKHR) \
-    X(vkCmdDrawMultiEXT) \
-    X(vkCmdDrawMultiIndexedEXT) \
-    X(vkGetDescriptorSetLayoutSupportKHR) \
-    X(vkSetDebugUtilsObjectNameEXT)
+    X(vkGetDescriptorSetLayoutSupportKHR)
 
 namespace at::vk {
 #define AT_VK_DECLARE(name) extern PFN_##name name;

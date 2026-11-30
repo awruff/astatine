@@ -45,15 +45,8 @@ namespace at {
     }
 
     Instance::Instance(PFN_vkGetInstanceProcAddr getInstanceProcAddr, const std::vector<std::string> &windowExtensions,
-                       bool validation) : getInstanceProcAddr(getInstanceProcAddr) {
+                       bool validation) {
         vk::loadGlobal(getInstanceProcAddr);
-        auto enumerateVersion = reinterpret_cast<PFN_vkEnumerateInstanceVersion>(
-            getInstanceProcAddr(nullptr, "vkEnumerateInstanceVersion"));
-        u32 loaderVersion = VK_API_VERSION_1_0;
-        if (enumerateVersion && enumerateVersion(&loaderVersion) != VK_SUCCESS) loaderVersion = VK_API_VERSION_1_0;
-        if (loaderVersion >= VK_API_VERSION_1_3) apiVersion = VK_API_VERSION_1_3;
-        else if (loaderVersion >= VK_API_VERSION_1_2) apiVersion = VK_API_VERSION_1_2;
-        else if (loaderVersion >= VK_API_VERSION_1_1) apiVersion = VK_API_VERSION_1_1;
         bool debug = validation && hasLayer(VALIDATION_LAYER) &&
                      hasInstanceExtension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         properties2 = hasInstanceExtension(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
@@ -76,7 +69,7 @@ namespace at {
         application.applicationVersion = VK_MAKE_VERSION(1, 8, 9);
         application.pEngineName = "Astatine";
         application.engineVersion = VK_MAKE_VERSION(0, 2, 0);
-        application.apiVersion = apiVersion;
+        application.apiVersion = VK_API_VERSION_1_0;
 
         VkInstanceCreateInfo info{.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
         info.pApplicationInfo = &application;
@@ -88,7 +81,6 @@ namespace at {
             info.ppEnabledLayerNames = &VALIDATION_LAYER;
         }
         check(vkCreateInstance(&info, nullptr, &handle), "vkCreateInstance");
-        enabledExtensions.assign(extensions.begin(), extensions.end());
         vk::loadInstance(handle);
 
         if (debug && vkCreateDebugUtilsMessengerEXT) {

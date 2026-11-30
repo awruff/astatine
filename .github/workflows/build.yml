@@ -64,26 +64,13 @@ jobs:
       - if: runner.os == 'macOS'
         run: brew list ninja >/dev/null 2>&1 || brew install ninja
 
-      - id: glslang
-        run: echo "tag=$(sed -n 's/^ *GIT_TAG *\([^ ]*\).*/\1/p' native/CMakeLists.txt | head -1)" >> "$GITHUB_OUTPUT"
-
-      - id: glslang-cache
-        uses: actions/cache@v6
-        with:
-          path: .deps/glslang
-          key: glslang-${{ steps.glslang.outputs.tag }}
-
-      - if: steps.glslang-cache.outputs.cache-hit != 'true'
-        run: git clone --depth 1 --branch "${{ steps.glslang.outputs.tag }}" https://github.com/KhronosGroup/glslang.git .deps/glslang
-
       - name: Configure
         run: |
           path() { if command -v cygpath >/dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
           cmake -S native -B build/native \
             -DCMAKE_BUILD_TYPE=Release \
             -DASTATINE_JAVA_HOME="$(path "$JAVA_HOME")" \
-            -DASTATINE_OUTPUT_DIR="$(path "$PWD/build/natives")" \
-            -DFETCHCONTENT_SOURCE_DIR_GLSLANG="$(path "$PWD/.deps/glslang")"
+            -DASTATINE_OUTPUT_DIR="$(path "$PWD/build/natives")"
 
       - name: Build
         run: cmake --build build/native --parallel

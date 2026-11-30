@@ -1,10 +1,7 @@
 package yt.ren.astatine.gui;
 
-import net.irisshaders.iris.gui.option.IrisVideoSettings;
-import net.irisshaders.iris.pathways.colorspace.ColorSpace;
 import net.minecraft.client.resource.language.I18n;
 import yt.ren.astatine.config.AstatineOptions;
-import yt.ren.astatine.config.ConfigOption;
 import yt.ren.astatine.config.VanillaOptions;
 import yt.ren.astatine.gui.options.Option;
 import yt.ren.astatine.gui.options.OptionFlag;
@@ -15,7 +12,6 @@ import yt.ren.astatine.gui.options.control.ControlValueFormatter;
 import yt.ren.astatine.gui.options.control.CyclingControl;
 import yt.ren.astatine.gui.options.control.SliderControl;
 import yt.ren.astatine.gui.options.control.TickBoxControl;
-import yt.ren.astatine.shaderpack.Shaderpacks;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,11 +28,6 @@ public final class AstatineOptionPages {
 		pages.add(general());
 		pages.add(quality());
 		pages.add(performance());
-
-		if (Shaderpacks.isInitialized()) {
-			pages.add(shaders());
-		}
-
 		return pages;
 	}
 
@@ -187,60 +178,6 @@ public final class AstatineOptionPages {
 			.build());
 
 		return new OptionPage(I18n.translate("astatine.options.pages.performance"), groups);
-	}
-
-	private static OptionPage shaders() {
-		List<OptionGroup> groups = new ArrayList<>();
-
-		groups.add(OptionGroup.createBuilder()
-			.add(Option.createBuilder(AstatineOptions.SHADERS_ENABLED)
-				.setName("astatine.options.shaders_enabled.name")
-				.setTooltip("astatine.options.shaders_enabled.tooltip")
-				.setControl(TickBoxControl::new)
-				.setImpact(OptionImpact.HIGH)
-				.setFlags(OptionFlag.REQUIRES_SHADER_RELOAD)
-				.build())
-			.add(Option.createBuilder(AstatineOptions.SHADOW_DISTANCE)
-				.setName("options.iris.shadowDistance")
-				.setTooltip(IrisVideoSettings.isShadowDistanceSliderEnabled()
-					? "options.iris.shadowDistance.sodium_tooltip" : "options.iris.shadowDistance.disabled")
-				.setControl(option -> new SliderControl(option, 0, 32, 1,
-					ControlValueFormatter.quantityOrDisabled(I18n.translate("astatine.options.chunks"), I18n.translate("options.off"))))
-				.setImpact(OptionImpact.HIGH)
-				.setEnabled(IrisVideoSettings::isShadowDistanceSliderEnabled)
-				.build())
-			.add(colorSpace())
-			.build());
-
-		groups.add(OptionGroup.createBuilder()
-			.add(Option.createBuilder(AstatineOptions.ALLOW_UNKNOWN_SHADERS)
-				.setName("astatine.options.allow_unknown_shaders.name")
-				.setTooltip("astatine.options.allow_unknown_shaders.tooltip")
-				.setControl(TickBoxControl::new)
-				.setFlags(OptionFlag.REQUIRES_SHADER_RELOAD)
-				.build())
-			.add(Option.createBuilder(AstatineOptions.DEBUG_OPTIONS)
-				.setName("astatine.options.shader_debug.name")
-				.setTooltip("astatine.options.shader_debug.tooltip")
-				.setControl(TickBoxControl::new)
-				.setImpact(OptionImpact.MEDIUM)
-				.setFlags(OptionFlag.REQUIRES_SHADER_RELOAD)
-				.build())
-			.build());
-
-		return new OptionPage(I18n.translate("astatine.options.pages.shaders"), groups);
-	}
-
-	private static Option<ColorSpace> colorSpace() {
-		ConfigOption.Choice<ColorSpace> config = AstatineOptions.COLOR_SPACE;
-
-		return Option.createBuilder(config)
-			.setName("options.iris.colorSpace")
-			.setTooltip("options.iris.colorSpace.sodium_tooltip")
-			.setControl(option -> new CyclingControl<>(option, ColorSpace.class,
-				Arrays.stream(ColorSpace.values()).map(ColorSpace::getName).toArray(String[]::new)))
-			.setImpact(OptionImpact.LOW)
-			.build();
 	}
 
 	private static String[] names(String... keys) {

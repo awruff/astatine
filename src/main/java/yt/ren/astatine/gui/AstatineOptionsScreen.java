@@ -1,11 +1,8 @@
 package yt.ren.astatine.gui;
 
-import net.irisshaders.iris.Iris;
-import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.render.Window;
 import net.minecraft.client.resource.language.I18n;
-import org.apache.logging.log4j.LogManager;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import yt.ren.astatine.config.ConfigStore;
@@ -19,7 +16,6 @@ import yt.ren.astatine.gui.options.OptionFlag;
 import yt.ren.astatine.gui.options.OptionPage;
 import yt.ren.astatine.gui.widget.AbstractWidget;
 import yt.ren.astatine.gui.widget.FlatButtonWidget;
-import yt.ren.astatine.shaderpack.Shaderpacks;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -60,7 +56,7 @@ public class AstatineOptionsScreen extends Screen {
 	public void init() {
 		Keyboard.enableRepeatEvents(true);
 
-		// Pick up values changed elsewhere (e.g. the shader pack screen) without discarding pending edits.
+		// Pick up values changed elsewhere without discarding pending edits.
 		this.getAllOptions().filter(option -> !option.hasChanged()).forEach(Option::reset);
 
 		this.frame = this.parentFrameBuilder().build();
@@ -96,16 +92,6 @@ public class AstatineOptionsScreen extends Screen {
 		Dim2i searchTextFieldDim = new Dim2i(tabFrameDim.x(), tabFrameDim.y() - 26, tabFrameDim.width(), 20);
 
 		basicFrameBuilder = this.parentBasicFrameBuilder(basicFrameDim, tabFrameDim);
-
-		if (Shaderpacks.isInitialized()) {
-			String label = I18n.translate("options.iris.shaderPackSelection");
-			int size = this.textRenderer.getWidth(label);
-			Dim2i shaderPackButtonDim = new Dim2i(tabFrameDim.getLimitX() - size - 10, tabFrameDim.y() - 26, 10 + size, 20);
-			searchTextFieldDim = new Dim2i(tabFrameDim.x(), tabFrameDim.y() - 26, tabFrameDim.width() - (tabFrameDim.getLimitX() - shaderPackButtonDim.x()) - 2, 20);
-
-			FlatButtonWidget shaderPackButton = new FlatButtonWidget(shaderPackButtonDim, label, () -> this.minecraft.openScreen(new ShaderPackScreen(this)));
-			basicFrameBuilder.addChild(dim -> shaderPackButton);
-		}
 
 		this.searchTextField = new SearchTextFieldComponent(searchTextFieldDim, this.pages, tabFrameSelectedTab,
 			tabFrameScrollBarOffset, optionPageScrollBarOffset, tabFrameDim.height(), this, lastSearch, lastSearchIndex);
@@ -185,14 +171,6 @@ public class AstatineOptionsScreen extends Screen {
 
 		for (ConfigStore storage : dirtyStorages) {
 			storage.save();
-		}
-
-		if (flags.contains(OptionFlag.REQUIRES_SHADER_RELOAD) && Shaderpacks.isInitialized()) {
-			try {
-				Iris.reload();
-			} catch (Exception e) {
-				LogManager.getLogger("Astatine/Options").error("Failed to reload shaders", e);
-			}
 		}
 
 		if (this.minecraft.options.guiScale != guiScale) {

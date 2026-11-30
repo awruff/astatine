@@ -4,7 +4,6 @@ Vulkan terrain rendering mod for 1.8.9. Mod implementation written in kotlin + j
 ## Looking ahead
 - [x] initial vulkan renderer
 - [x] playable performance
-- [x] optifine shaderpacks
 - [ ] TBR-specific optimisation work
 - [ ] hwrt
 - [ ] 1.12.2 / 1.7.10 

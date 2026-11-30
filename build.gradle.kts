@@ -16,7 +16,6 @@ val featherBuild: String by project
 val fabricKotlinVersion: String by project
 val pylonVersion: String by project
 val oslVersion: String by project
-val lwjglVersion: String by project
 
 group = mavenGroup
 version = "$modVersion+mc$minecraftVersion"
@@ -59,31 +58,10 @@ dependencies {
     modImplementation("pl.tomgirl:pylon:$pylonVersion")
 
     ploceus.dependOsl(oslVersion)
-
-    implementation("org.antlr:antlr4-runtime:4.13.1")
-    include("org.antlr:antlr4-runtime:4.13.1")
-    implementation("io.github.douira:glsl-transformer:3.0.0-pre3") {
-        exclude(group = "org.antlr", module = "antlr4")
-    }
-    include("io.github.douira:glsl-transformer:3.0.0-pre3")
-    implementation("org.anarres:jcpp:1.4.14")
-    include("org.anarres:jcpp:1.4.14")
-    implementation("org.joml:joml:1.10.8")
-    include("org.joml:joml:1.10.8")
-
 }
 
 sourceSets {
     main {
-        java {
-            srcDir("src/renderpearl/java")
-            srcDir("src/vendored/java")
-            srcDir("src/core/java")
-            srcDir("src/iris/java")
-        }
-        resources {
-            srcDir("src/iris/resources")
-        }
         kotlin {
             srcDir("src/core/kotlin")
         }
